@@ -161,15 +161,17 @@ OLLAMA_HOST=127.0.0.1:11435 ollama list
 
 이 문서는 공개 저장소에 올라가요. 출력을 붙이기 전에 `/Users/<계정>` 같은 내 Mac 경로는 `~` 로, 회사 주소가 보이면 `<사내 주소>` 로 바꿔서 붙여요. 출력 전체를 붙이지 않고 **오류 이름이 든 첫 줄만**(예: `ERR_MODULE_NOT_FOUND`, `error TS2835`) 적어도 채점에는 충분해요.
 
-1. `npm ping`·`npx tsc -v` 결과:
-2. `npm run typecheck`·`npm start` 결과:
-3. 과제 6 — 짐작과 실제 결과
-   - (가) 짐작: / 실제:
-   - (가-2) 짐작: / 실제:
-   - (나) 짐작: / 실제:
-   - (다) 짐작: / 실제:
-4. 과제 7 — `curl`·`ollama list` 결과, 서버를 끈 뒤 `curl` 결과:
-5. 막힌 곳·궁금한 점:
+(2026-11-30, 대화로 진행한 내용을 기록)
+
+1. `npm ping`·`npx tsc -v` 결과: `npm init -y` 성공, 설치 중 `sypescript` 오타로 `npm error code E404` → 바로 고쳐 설치, `Version 7.0.2`
+2. `npm run typecheck`·`npm start` 결과: 처음엔 `TS1068`(class 안에 `function`) → 고친 뒤 검사 통과했지만 출력 없음(`main()` 을 부르지 않음) → 고친 뒤 `안녕하세요, 하네스 님` / `Node v24.6.0`
+3. 과제 6 — 실제 결과 (짐작은 적지 않음)
+   - (가) start: `ERR_MODULE_NOT_FOUND`
+   - (가-2) typecheck: 통과 / start: `ERR_MODULE_NOT_FOUND`
+   - (나) `greet(123)` start: `안녕하세요, 123 님` 출력 / typecheck: `error TS2345`
+   - (다) start: 실행됨, VS Code 에 빨간 줄
+4. 과제 7 — 서버 켬: `{"version":"0.40.16"} exit=0`, 목록에 `qwen3.5:4b` / 서버 끔: `curl: (7) ... Couldn't connect to server exit=7`, `ollama list` 는 `Error: could not connect to ollama server, run 'ollama serve' to start it`
+5. 막힌 곳·궁금한 점: `greet.ts` 를 class 로 감쌌다가 고침, `main` 함수를 부르지 않아 출력이 없었음
 
 <details>
 <summary>과제 6 결과 — "내 답"을 적은 뒤 펼쳐 보기</summary>
@@ -193,6 +195,21 @@ OLLAMA_HOST=127.0.0.1:11435 ollama list
 - `harness/.gitignore` 에 `node_modules/`·`logs/` 가 있는지, `node_modules/` 가 커밋되지 않았는지
 - `tsconfig.json` 에 강의 4번의 설정 10개와 `"include": ["src"]` 가 있는지
 - "내 답"에 `/Users/<계정>` 같은 Mac 경로가 남지 않았는지
+
+### 채점 (2026-11-30) — 통과
+
+| 기준 | 결과 |
+|---|---|
+| `.ts` 실행·타입 검사 통과·11435 서버 응답 | 통과 |
+| 과제 6 네 가지 | 통과 — (나)·(가-2) 는 검사와 실행을 둘 다 비교함. 짐작을 먼저 적는 부분은 빠짐 |
+| 파일 위치·루트에 새 파일 없음 | 통과 |
+| `.gitignore`·`tsconfig.json` 10개 설정·`include` | 통과 (`tsconfig.json` 은 들여쓰기만 들쭉날쭉 → `Shift + Option + F` 로 정리 가능) |
+| Mac 경로 미포함 | 통과 |
+
+피드백
+- 처음 코드의 실수 두 가지는 모두 Kotlin·Java 습관이었어요. ① 함수를 `class` 로 감쌈 → TypeScript 는 파일 맨 위에 함수를 바로 둠 ② `function main()` 을 만들고 부르지 않음 → Node 에는 자동으로 불리는 `main` 이 없고 파일을 위에서 아래로 실행
+- "타입 검사 통과 ≠ 실행 성공"(가-2)과 "타입 오류여도 실행됨"(나)을 둘 다 직접 확인했어요 → 앞으로 검사와 실행을 둘 다 함
+- 패키지 이름 오타(`sypescript`)는 404 로 끝나 다행이었지만, 그 이름의 패키지가 실제로 있으면 설치돼 버려요 → 설치 전 이름 한 번 더 확인
 
 ## 보충
 
