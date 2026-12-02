@@ -15,7 +15,7 @@
 |---|---|---|---|---|
 | 0 | 준비 — npm·TypeScript·타입 검사·공부용 Ollama 서버 | 완료 (11-30) | 통과. 처음 코드에서 class 로 감쌈·`main()` 미호출(둘 다 Kotlin·Java 습관) → 고침. 과제 6 에서 검사 통과·실행 실패(`.js`)와 검사 실패·실행 성공(`greet(123)`)을 둘 다 확인 | [00](00-setup.md) |
 | 1 | 모델 한 번 부르기 | 완료 (11-30) | 통과. 실수는 모두 "인터페이스 ≠ 실제 JSON"(`message` 키 오타로 빈 답, `message: string` 으로 객체 출력, 응답 전체를 `ChatMessage` 로 받아 `undefined`) → `ChatRequest` 로 요청에도 타입. 오류는 `fetch` 만 `try`, 실패는 `throw`·출력은 `main.ts` | [01](01-call-model.md) |
-| 2 | 대화 반복 | 대기 | | |
+| 2 | 대화 반복 | 완료 (12-02) | 통과. 실수: `!== undefined` 확인(Kotlin `String?` 습관), 메시지 배열을 `string[]` 로, 답 객체를 백틱에 넣어 `[object Object]`, `chatOnce` 의 `catch` 가 404 를 "연결 불가"로 덮음 → 모두 고침. Ctrl+C 는 `rl.question` 만 `try`, 실패하면 `pop`. 기억 시험 9번 모두 내용 전달(문장은 4B 모델 한계로 흔들림) | [02](02-conversation-loop.md) |
 | 3 | 첫 도구 `read_file` + 경로 확인 | 대기 | | |
 | 4 | 도구 추가 → 묻고 답하기 완성 | 대기 | | |
 | 5 | 안전장치 완성·대화 기록 | 대기 | | |
@@ -35,6 +35,9 @@ TypeScript 기초 과정에서 넘어온 항목이에요. 이 과정에서 다�
 6. **`main` 을 만들고 부르지 않음** (0단계): Node 에는 자동으로 불리는 `main` 이 없어요. 파일을 위에서 아래로 실행해요
 7. **인터페이스를 실제 JSON 과 다르게 씀** (1단계): `res.json()` 은 `any` 라서 틀린 인터페이스도 검사를 통과해요. 새 API 는 `curl` 로 실제 JSON 을 먼저 보고 인터페이스를 써요
 8. **오류를 문자열로 `return`** (1단계): 실패는 `throw`, 출력은 부르는 쪽에서 해요
+9. **타입에 `undefined` 가 없는데 확인** (2단계): Kotlin `readLine(): String?` 습관. `rl.question` 은 `Promise<string>` 이에요. 타입에 `undefined` 가 있을 때만 확인해요
+10. **값의 실제 모양과 다르게 씀** (2단계, 7번과 같은 뿌리): 메시지 배열을 `string[]` 로 만듦(메시지 1개 = `{ role, content }` 객체), 객체를 백틱에 그대로 넣어 `[object Object]` 출력(`tsc` 도 못 막음 → `.content` 처럼 필드를 꺼냄)
+11. **잡은 오류를 다른 문구로 덮어씀** (2단계): `chatOnce` 가 모든 오류를 "연결 불가"로 바꿔 404 원인을 가림. 잡아서 할 일이 없으면 `catch` 하지 않고 그대로 올려 보내요
 
 ## 지킬 것
 

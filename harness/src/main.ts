@@ -1,21 +1,45 @@
-import { chatOnce } from './ollama.ts'
+import * as readLine from 'node:readline/promises'
+import { stdin as input, stdout as output } from 'node:process'
+import { chat, type ChatMessage } from './ollama.ts'
 
-async function chat() {
-    const question = process.argv[2];
-    if(question !== undefined) {
+async function main() {
+    console.log("종료하려면 /exit 를 입력하세요.");
+    const rl = readLine.createInterface({ input, output });
+
+    const messages: ChatMessage[] = [];
+    messages.push({ role: 'system', content: "너는 한국어로 3문장 이내로 짧게 답하는 도우미야." });
+
+    while (true) {
+        let line: string;
         try {
-        const answer = await chatOnce(question);
-        console.log(answer);
-        } catch(e) {
-            if(e instanceof Error) {
-                console.log(e.message);
-            } else {
-                console.log("Unknown Error");
+            line = await rl.question('나> ');
+        } catch {
+            break;
+        }
+
+        if (line.trim() === '/exit') {
+            break;
+        }
+        if (line.trim() !== "") {
+            try {
+                messages.push({ role: 'user', content: line });
+                console.log(`보내는 메시지 ${messages.length}개`);
+                const answer = await chat(messages);
+                messages.push(answer);
+                console.log(`답변 : ${answer.content}`);
+            } catch (e) {
+                messages.pop();
+                if (e instanceof Error) {
+                    console.log(e.message);
+                } else {
+                    console.log("Unknown Error");
+                }
             }
         }
-    } else {
-        console.log(`질문 입력, 사용법 npm start -- "질문"`);
     }
+
+    rl.close();
+    console.log("대화를 종료합니다.");
 }
 
-chat();
+main();
