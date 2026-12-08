@@ -1,0 +1,63 @@
+{
+    "model": "qwen3.5:4b",
+    "stream": false,
+    "think": false,
+    "messages": [
+        {
+            "role": "system",
+            "content": "너는 한국어로 짧게 답하는 도우미야. 파일 내용이 필요하면 read_file 도구를 써."
+        },
+        {
+            "role": "user",
+            "content": "README.md 에 뭐라고 써 있어?"
+        },
+        {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "role": "assistant",
+                    "content": "",
+                    "tool_calls": [
+                        {
+                            "id": "call_oddiz138",
+                            "function": {
+                                "index": 0,
+                                "name": "read_file",
+                                "arguments": {
+                                    "path": "README.md"
+                                }
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_name": "read_file",
+            "content": "# 연습\n오늘의 비밀 단어는 파란고래예요."
+        }
+    ],
+    "tools": [
+        {
+            "type": "function",
+            "function": {
+                "name": "read_file",
+                "description": "작업 폴더 안의 텍스트 파일을 읽어 내용을 돌려준다",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "path": {
+                            "type": "string",
+                            "description": "작업 폴더 기준 상대 경로"
+                        }
+                    },
+                    "required": [
+                        "path"
+                    ]
+                }
+            }
+        }
+    ]
+}

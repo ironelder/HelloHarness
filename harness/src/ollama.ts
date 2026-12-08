@@ -13,23 +13,34 @@ interface ChatResponse {
     message: ChatMessage
 }
 
+interface ToolFunction {
+    name: string,
+    description: string,
+    parameters: object
+}
+
+export interface Tool {
+    type: 'function',
+    function: ToolFunction         // ← 위에서 만든 ToolFunction 을 안에 넣음
+}
+
 interface ChatRequest {
     model: string,
     messages: ChatMessage[],
     stream: boolean,
-    think: boolean
+    think: boolean,
 }
 
 interface ErrorResponse {
     error: string
 }
 
-export async function chat(messages: ChatMessage[]): Promise<ChatMessage> {
+export async function chat(messages: ChatMessage[], tools: Tool[]): Promise<ChatMessage> {
     const request: ChatRequest = {
         model: MODEL_NAME,
         messages: messages,
         stream: false,
-        think: false
+        think: false,
     }
 
     let res: Response;
@@ -55,9 +66,6 @@ export async function chat(messages: ChatMessage[]): Promise<ChatMessage> {
 }
 
 export async function chatOnce(question: string): Promise<string> {
-    let res: ChatMessage;
-
-    res = await chat([{ role: 'user', content: question }])
-
+    const res = await chat([{ role: 'user', content: question }])
     return res.content;
 }

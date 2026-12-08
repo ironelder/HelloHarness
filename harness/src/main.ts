@@ -1,10 +1,11 @@
-import * as readLine from 'node:readline/promises'
+import * as readline from 'node:readline/promises'
+import { readFile } from 'node:fs/promises'
 import { stdin as input, stdout as output } from 'node:process'
 import { chat, type ChatMessage } from './ollama.ts'
 
 async function main() {
     console.log("종료하려면 /exit 를 입력하세요.");
-    const rl = readLine.createInterface({ input, output });
+    const rl = readline.createInterface({ input, output });
 
     const messages: ChatMessage[] = [];
     messages.push({ role: 'system', content: "너는 한국어로 3문장 이내로 짧게 답하는 도우미야." });

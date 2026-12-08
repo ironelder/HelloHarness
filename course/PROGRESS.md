@@ -16,7 +16,7 @@
 | 0 | 준비 — npm·TypeScript·타입 검사·공부용 Ollama 서버 | 완료 (11-30) | 통과. 처음 코드에서 class 로 감쌈·`main()` 미호출(둘 다 Kotlin·Java 습관) → 고침. 과제 6 에서 검사 통과·실행 실패(`.js`)와 검사 실패·실행 성공(`greet(123)`)을 둘 다 확인 | [00](00-setup.md) |
 | 1 | 모델 한 번 부르기 | 완료 (11-30) | 통과. 실수는 모두 "인터페이스 ≠ 실제 JSON"(`message` 키 오타로 빈 답, `message: string` 으로 객체 출력, 응답 전체를 `ChatMessage` 로 받아 `undefined`) → `ChatRequest` 로 요청에도 타입. 오류는 `fetch` 만 `try`, 실패는 `throw`·출력은 `main.ts` | [01](01-call-model.md) |
 | 2 | 대화 반복 | 완료 (12-02) | 통과. 실수: `!== undefined` 확인(Kotlin `String?` 습관), 메시지 배열을 `string[]` 로, 답 객체를 백틱에 넣어 `[object Object]`, `chatOnce` 의 `catch` 가 404 를 "연결 불가"로 덮음 → 모두 고침. Ctrl+C 는 `rl.question` 만 `try`, 실패하면 `pop`. 기억 시험 9번 모두 내용 전달(문장은 4B 모델 한계로 흔들림) | [02](02-conversation-loop.md) |
-| 3 | 첫 도구 `read_file` + 경로 확인 | 대기 | | |
+| 3 | 첫 도구 `read_file` + 경로 확인 | 진행 중 (12-08) | 중간 점검: 도구 호출 JSON(curl)·경로 확인 `resolveInside`·파일 읽기 `readFileTool`·테스트 4개(`npm test`)·도구 설명서 타입 `Tool` 과 상수 `READ_FILE_TOOL` 완료. 다음 = 설명서를 요청에 싣기 → 도구 반복 → 반복 상한 | |
 | 4 | 도구 추가 → 묻고 답하기 완성 | 대기 | | |
 | 5 | 안전장치 완성·대화 기록 | 대기 | | |
 | 6 | 파일 고치기 `edit_file` | 대기 | | |
