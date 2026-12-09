@@ -1,12 +1,22 @@
 const SERVER_ADDRESS = "http://127.0.0.1:11435/api/chat"
 const MODEL_NAME = "qwen3.5:4b"
-const MODEL_NAME_TEMP = "no-search-model"
 
-export type Role = 'system' | 'user' | 'assistant'
+export type Role = 'system' | 'user' | 'assistant' | 'tool'
+
+interface ToolCallFunction {
+    name: string,
+    arguments: { path: string }
+}
+
+interface ToolCall {
+    function: ToolCallFunction
+}
 
 export interface ChatMessage {
     role: Role,
-    content: string
+    content: string,
+    tool_calls?: ToolCall[],
+    tool_name?: string,
 }
 
 interface ChatResponse {
@@ -21,7 +31,7 @@ interface ToolFunction {
 
 export interface Tool {
     type: 'function',
-    function: ToolFunction         // ← 위에서 만든 ToolFunction 을 안에 넣음
+    function: ToolFunction
 }
 
 interface ChatRequest {
@@ -29,18 +39,20 @@ interface ChatRequest {
     messages: ChatMessage[],
     stream: boolean,
     think: boolean,
+    tools: Tool[]
 }
 
 interface ErrorResponse {
     error: string
 }
 
-export async function chat(messages: ChatMessage[], tools: Tool[]): Promise<ChatMessage> {
+export async function chat(messages: ChatMessage[], tools: Tool[] = []): Promise<ChatMessage> {
     const request: ChatRequest = {
         model: MODEL_NAME,
         messages: messages,
         stream: false,
         think: false,
+        tools: tools
     }
 
     let res: Response;
