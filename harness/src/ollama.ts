@@ -2,10 +2,11 @@ const SERVER_ADDRESS = "http://127.0.0.1:11435/api/chat"
 const MODEL_NAME = "qwen3.5:4b"
 
 export type Role = 'system' | 'user' | 'assistant' | 'tool'
+export type ToolArgs = Record<string, string>
 
 interface ToolCallFunction {
     name: string,
-    arguments: { path: string }
+    arguments: ToolArgs
 }
 
 interface ToolCall {
